@@ -1,0 +1,172 @@
+Root element: H11SAI_autoszerviz
+
+Current Element: szerviz
+szerviz id: s1
+nev: Avas Autoszerviz
+  Current Element: cim
+  varos: Miskolc
+  utca: Klapka Gyorgy utca
+  hazszam: 12
+telefon: +36-46-123-456
+telefon: +36-30-111-2233
+nyitvatartas: H-P 7:00-17:00
+
+Current Element: szerviz
+szerviz id: s2
+nev: Kelet Motor Kft.
+  Current Element: cim
+  varos: Debrecen
+  utca: Fuveszkert utca
+  hazszam: 3
+telefon: +36-52-654-321
+nyitvatartas: H-Szo 8:00-16:00
+
+Current Element: szerelo
+szerelo id: sz1
+szerelo szerviz: s1
+nev: Kiss Peter
+szakterulet: motor
+szakterulet: futomu
+oraber: 12000
+belepes_eve: 2015
+
+Current Element: szerelo
+szerelo id: sz2
+szerelo szerviz: s1
+nev: Nagy Zoltan
+szakterulet: elektronika
+oraber: 14000
+belepes_eve: 2019
+
+Current Element: szerelo
+szerelo id: sz3
+szerelo szerviz: s2
+nev: Toth Bence
+szakterulet: karosszeria
+szakterulet: fenyezes
+oraber: 11000
+belepes_eve: 2021
+
+Current Element: ugyfel
+ugyfel id: u1
+  Current Element: nev
+  vezeteknev: Horvath
+  keresztnev: Gabor
+email: horvath.gabor@gmail.com
+telefon: +36-20-555-1010
+szuletesi_ev: 1985
+
+Current Element: ugyfel
+ugyfel id: u2
+  Current Element: nev
+  vezeteknev: Molnar
+  keresztnev: Reka
+email: molnar.reka@freemail.hu
+telefon: +36-70-444-2020
+szuletesi_ev: 1998
+
+Current Element: ugyfel
+ugyfel id: u3
+  Current Element: nev
+  vezeteknev: Szabo
+  keresztnev: Istvan
+email: szabo.istvan@citromail.hu
+telefon: +36-30-333-3030
+szuletesi_ev: 1972
+
+Current Element: auto
+auto rendszam: ABC-123
+auto ugyfel: u1
+marka: Opel
+tipus: Astra
+evjarat: 2012
+szin: ezust
+
+Current Element: auto
+auto rendszam: KLM-456
+auto ugyfel: u1
+marka: Suzuki
+tipus: Swift
+evjarat: 2008
+szin: piros
+
+Current Element: auto
+auto rendszam: RTX-789
+auto ugyfel: u2
+marka: Skoda
+tipus: Octavia
+evjarat: 2018
+szin: fekete
+
+Current Element: auto
+auto rendszam: MNO-321
+auto ugyfel: u3
+marka: Ford
+tipus: Transit
+evjarat: 2016
+szin: feher
+
+Current Element: forgalmi
+forgalmi auto: ABC-123
+forgalmi id: f1
+kiallitas: 2012-05-14
+ervenyes: 2026-05-14
+kategoria: B
+
+Current Element: forgalmi
+forgalmi auto: KLM-456
+forgalmi id: f2
+kiallitas: 2008-09-02
+ervenyes: 2027-09-02
+kategoria: B
+
+Current Element: forgalmi
+forgalmi auto: RTX-789
+forgalmi id: f3
+kiallitas: 2018-03-20
+ervenyes: 2028-03-20
+kategoria: B
+
+Current Element: forgalmi
+forgalmi auto: MNO-321
+forgalmi id: f4
+kiallitas: 2016-11-08
+ervenyes: 2026-11-08
+kategoria: C1
+
+Current Element: javitas
+javitas auto: ABC-123
+javitas id: j1
+javitas szerelo: sz1
+datum: 2026-03-10
+leiras: vezermuszij csere
+munkaora: 4
+ar: 85000
+
+Current Element: javitas
+javitas auto: ABC-123
+javitas id: j2
+javitas szerelo: sz2
+datum: 2026-03-12
+leiras: akkumulator es generator csere
+munkaora: 2
+ar: 120000
+
+Current Element: javitas
+javitas auto: RTX-789
+javitas id: j3
+javitas szerelo: sz3
+datum: 2026-06-01
+leiras: sarvedo javitas es fenyezes
+munkaora: 6
+ar: 150000
+
+Current Element: javitas
+javitas auto: MNO-321
+javitas id: j4
+javitas szerelo: sz1
+datum: 2026-09-22
+leiras: fekbetet csere
+munkaora: 1
+ar: 30000
+

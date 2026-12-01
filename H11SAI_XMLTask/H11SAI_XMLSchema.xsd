@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+
+    <!-- sajat egyszeru tipusok -->
+
+    <!-- rendszam: 3 betu - 3 szam -->
+    <xs:simpleType name="rendszamTipus">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[A-Z]{3}-[0-9]{3}"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- telefonszam: +36-xx-... -->
+    <xs:simpleType name="telefonTipus">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="\+36-[0-9]{2}-[0-9]{3}-[0-9]{3,4}"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- email cim -->
+    <xs:simpleType name="emailTipus">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[^@\s]+@[^@\s]+\.[a-z]{2,}"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- evszam (evjarat, szuletesi ev, belepes eve) -->
+    <xs:simpleType name="evTipus">
+        <xs:restriction base="xs:integer">
+            <xs:minInclusive value="1900"/>
+            <xs:maxInclusive value="2026"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- ar, oraber: pozitiv egesz forintban -->
+    <xs:simpleType name="penzTipus">
+        <xs:restriction base="xs:positiveInteger">
+            <xs:maxInclusive value="10000000"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- munkaora: 1-100 -->
+    <xs:simpleType name="munkaoraTipus">
+        <xs:restriction base="xs:positiveInteger">
+            <xs:maxInclusive value="100"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- jogositvany kategoria (felsorolas) -->
+    <xs:simpleType name="kategoriaTipus">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="AM"/>
+            <xs:enumeration value="A"/>
+            <xs:enumeration value="B"/>
+            <xs:enumeration value="C1"/>
+            <xs:enumeration value="C"/>
+            <xs:enumeration value="D"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- szerelo szakteruletek (felsorolas) -->
+    <xs:simpleType name="szakteruletTipus">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="motor"/>
+            <xs:enumeration value="futomu"/>
+            <xs:enumeration value="elektronika"/>
+            <xs:enumeration value="karosszeria"/>
+            <xs:enumeration value="fenyezes"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- kozosen hasznalt elem: ref-fel hivatkozunk ra (szerviz, ugyfel) -->
+    <xs:element name="telefon" type="telefonTipus"/>
+
+    <!-- osszetett tipusok -->
+
+    <!-- cim: osszetett tulajdonsag -->
+    <xs:complexType name="cimTipus">
+        <xs:sequence>
+            <xs:element name="varos" type="xs:string"/>
+            <xs:element name="utca" type="xs:string"/>
+            <xs:element name="hazszam" type="xs:positiveInteger"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- ugyfel neve: osszetett tulajdonsag -->
+    <xs:complexType name="nevTipus">
+        <xs:sequence>
+            <xs:element name="vezeteknev" type="xs:string"/>
+            <xs:element name="keresztnev" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- szerviz: telefon tobberteku -->
+    <xs:complexType name="szervizTipus">
+        <xs:sequence>
+            <xs:element name="nev" type="xs:string"/>
+            <xs:element name="cim" type="cimTipus"/>
+            <xs:element ref="telefon" maxOccurs="unbounded"/>
+            <xs:element name="nyitvatartas" type="xs:string"/>
+        </xs:sequence>
+        <xs:attribute name="id" type="xs:string" use="required"/>
+    </xs:complexType>
+
+    <!-- szerelo: szakterulet tobberteku, szerviz FK -->
+    <xs:complexType name="szereloTipus">
+        <xs:sequence>
+            <xs:element name="nev" type="xs:string"/>
+            <xs:element name="szakterulet" type="szakteruletTipus" maxOccurs="unbounded"/>
+            <xs:element name="oraber" type="penzTipus"/>
+            <xs:element name="belepes_eve" type="evTipus"/>
+        </xs:sequence>
+        <xs:attribute name="id" type="xs:string" use="required"/>
+        <xs:attribute name="szerviz" type="xs:string" use="required"/>
+    </xs:complexType>
+
+    <!-- ugyfel -->
+    <xs:complexType name="ugyfelTipus">
+        <xs:sequence>
+            <xs:element name="nev" type="nevTipus"/>
+            <xs:element name="email" type="emailTipus"/>
+            <xs:element ref="telefon"/>
+            <xs:element name="szuletesi_ev" type="evTipus"/>
+        </xs:sequence>
+        <xs:attribute name="id" type="xs:string" use="required"/>
+    </xs:complexType>
+
+    <!-- auto: rendszam a kulcs, ugyfel FK -->
+    <xs:complexType name="autoTipus">
+        <xs:sequence>
+            <xs:element name="marka" type="xs:string"/>
+            <xs:element name="tipus" type="xs:string"/>
+            <xs:element name="evjarat" type="evTipus"/>
+            <xs:element name="szin" type="xs:string"/>
+        </xs:sequence>
+        <xs:attribute name="rendszam" type="rendszamTipus" use="required"/>
+        <xs:attribute name="ugyfel" type="xs:string" use="required"/>
+    </xs:complexType>
+
+    <!-- forgalmi: auto FK (1:1, lent unique) -->
+    <xs:complexType name="forgalmiTipus">
+        <xs:sequence>
+            <xs:element name="kiallitas" type="xs:date"/>
+            <xs:element name="ervenyes" type="xs:date"/>
+            <xs:element name="kategoria" type="kategoriaTipus"/>
+        </xs:sequence>
+        <xs:attribute name="id" type="xs:string" use="required"/>
+        <xs:attribute name="auto" type="rendszamTipus" use="required"/>
+    </xs:complexType>
+
+    <!-- javitas: auto-szerelo M:N kapcsolat sajat tulajdonsagokkal -->
+    <xs:complexType name="javitasTipus">
+        <xs:sequence>
+            <xs:element name="datum" type="xs:date"/>
+            <xs:element name="leiras" type="xs:string"/>
+            <xs:element name="munkaora" type="munkaoraTipus"/>
+            <xs:element name="ar" type="penzTipus"/>
+        </xs:sequence>
+        <xs:attribute name="id" type="xs:string" use="required"/>
+        <xs:attribute name="auto" type="rendszamTipus" use="required"/>
+        <xs:attribute name="szerelo" type="xs:string" use="required"/>
+    </xs:complexType>
+
+    <!-- gyoker elem -->
+    <xs:element name="H11SAI_autoszerviz">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="szerviz" type="szervizTipus" minOccurs="1" maxOccurs="unbounded"/>
+                <xs:element name="szerelo" type="szereloTipus" minOccurs="1" maxOccurs="unbounded"/>
+                <xs:element name="ugyfel" type="ugyfelTipus" minOccurs="1" maxOccurs="unbounded"/>
+                <xs:element name="auto" type="autoTipus" minOccurs="0" maxOccurs="unbounded"/>
+                <xs:element name="forgalmi" type="forgalmiTipus" minOccurs="0" maxOccurs="unbounded"/>
+                <xs:element name="javitas" type="javitasTipus" minOccurs="0" maxOccurs="unbounded"/>
+            </xs:sequence>
+        </xs:complexType>
+
+        <!-- elsodleges kulcsok (PK) -->
+        <xs:key name="szervizKulcs">
+            <xs:selector xpath="szerviz"/>
+            <xs:field xpath="@id"/>
+        </xs:key>
+        <xs:key name="szereloKulcs">
+            <xs:selector xpath="szerelo"/>
+            <xs:field xpath="@id"/>
+        </xs:key>
+        <xs:key name="ugyfelKulcs">
+            <xs:selector xpath="ugyfel"/>
+            <xs:field xpath="@id"/>
+        </xs:key>
+        <xs:key name="autoKulcs">
+            <xs:selector xpath="auto"/>
+            <xs:field xpath="@rendszam"/>
+        </xs:key>
+        <xs:key name="forgalmiKulcs">
+            <xs:selector xpath="forgalmi"/>
+            <xs:field xpath="@id"/>
+        </xs:key>
+        <xs:key name="javitasKulcs">
+            <xs:selector xpath="javitas"/>
+            <xs:field xpath="@id"/>
+        </xs:key>
+
+        <!-- idegen kulcsok (FK) -->
+        <xs:keyref name="szereloSzervizIdegenKulcs" refer="szervizKulcs">
+            <xs:selector xpath="szerelo"/>
+            <xs:field xpath="@szerviz"/>
+        </xs:keyref>
+        <xs:keyref name="autoUgyfelIdegenKulcs" refer="ugyfelKulcs">
+            <xs:selector xpath="auto"/>
+            <xs:field xpath="@ugyfel"/>
+        </xs:keyref>
+        <xs:keyref name="forgalmiAutoIdegenKulcs" refer="autoKulcs">
+            <xs:selector xpath="forgalmi"/>
+            <xs:field xpath="@auto"/>
+        </xs:keyref>
+        <xs:keyref name="javitasAutoIdegenKulcs" refer="autoKulcs">
+            <xs:selector xpath="javitas"/>
+            <xs:field xpath="@auto"/>
+        </xs:keyref>
+        <xs:keyref name="javitasSzereloIdegenKulcs" refer="szereloKulcs">
+            <xs:selector xpath="javitas"/>
+            <xs:field xpath="@szerelo"/>
+        </xs:keyref>
+
+        <!-- 1:1 kapcsolat: egy autohoz csak egy forgalmi tartozhat -->
+        <xs:unique name="forgalmiAutoEgyedi">
+            <xs:selector xpath="forgalmi"/>
+            <xs:field xpath="@auto"/>
+        </xs:unique>
+    </xs:element>
+
+</xs:schema>

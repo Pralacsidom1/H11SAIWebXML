@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<H11SAI_autoszerviz xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="H11SAI_XMLSchema.xsd">
+
+    <!-- szervizek -->
+
+    <!-- 1. szerviz: miskolci, ket telefonszammal -->
+    <szerviz id="s1">
+        <nev>Avas Autoszerviz</nev>
+        <cim>
+            <varos>Miskolc</varos>
+            <utca>Klapka Gyorgy utca</utca>
+            <hazszam>12</hazszam>
+        </cim>
+        <telefon>+36-46-123-456</telefon>
+        <telefon>+36-30-111-2233</telefon>
+        <nyitvatartas>H-P 7:00-17:00</nyitvatartas>
+    </szerviz>
+
+    <!-- 2. szerviz: debreceni, egy telefonszammal -->
+    <szerviz id="s2">
+        <nev>Kelet Motor Kft.</nev>
+        <cim>
+            <varos>Debrecen</varos>
+            <utca>Fuveszkert utca</utca>
+            <hazszam>3</hazszam>
+        </cim>
+        <telefon>+36-52-654-321</telefon>
+        <nyitvatartas>H-Szo 8:00-16:00</nyitvatartas>
+    </szerviz>
+
+    <!-- szerelok (szerviz 1:N szerelo, FK: szerviz) -->
+
+    <!-- 1. szerelo -->
+    <szerelo id="sz1" szerviz="s1">
+        <nev>Kiss Peter</nev>
+        <szakterulet>motor</szakterulet>
+        <szakterulet>futomu</szakterulet>
+        <oraber>12000</oraber>
+        <belepes_eve>2015</belepes_eve>
+    </szerelo>
+
+    <!-- 2. szerelo -->
+    <szerelo id="sz2" szerviz="s1">
+        <nev>Nagy Zoltan</nev>
+        <szakterulet>elektronika</szakterulet>
+        <oraber>14000</oraber>
+        <belepes_eve>2019</belepes_eve>
+    </szerelo>
+
+    <!-- 3. szerelo -->
+    <szerelo id="sz3" szerviz="s2">
+        <nev>Toth Bence</nev>
+        <szakterulet>karosszeria</szakterulet>
+        <szakterulet>fenyezes</szakterulet>
+        <oraber>11000</oraber>
+        <belepes_eve>2021</belepes_eve>
+    </szerelo>
+
+    <!-- ugyfelek -->
+
+    <!-- 1. ugyfel -->
+    <ugyfel id="u1">
+        <nev>
+            <vezeteknev>Horvath</vezeteknev>
+            <keresztnev>Gabor</keresztnev>
+        </nev>
+        <email>horvath.gabor@gmail.com</email>
+        <telefon>+36-20-555-1010</telefon>
+        <szuletesi_ev>1985</szuletesi_ev>
+    </ugyfel>
+
+    <!-- 2. ugyfel -->
+    <ugyfel id="u2">
+        <nev>
+            <vezeteknev>Molnar</vezeteknev>
+            <keresztnev>Reka</keresztnev>
+        </nev>
+        <email>molnar.reka@freemail.hu</email>
+        <telefon>+36-70-444-2020</telefon>
+        <szuletesi_ev>1998</szuletesi_ev>
+    </ugyfel>
+
+    <!-- 3. ugyfel -->
+    <ugyfel id="u3">
+        <nev>
+            <vezeteknev>Szabo</vezeteknev>
+            <keresztnev>Istvan</keresztnev>
+        </nev>
+        <email>szabo.istvan@citromail.hu</email>
+        <telefon>+36-30-333-3030</telefon>
+        <szuletesi_ev>1972</szuletesi_ev>
+    </ugyfel>
+
+    <!-- autok (ugyfel 1:N auto, FK: ugyfel) -->
+
+    <!-- 1. auto: u1 elso autoja -->
+    <auto rendszam="ABC-123" ugyfel="u1">
+        <marka>Opel</marka>
+        <tipus>Astra</tipus>
+        <evjarat>2012</evjarat>
+        <szin>ezust</szin>
+    </auto>
+
+    <!-- 2. auto: u1 masodik autoja -->
+    <auto rendszam="KLM-456" ugyfel="u1">
+        <marka>Suzuki</marka>
+        <tipus>Swift</tipus>
+        <evjarat>2008</evjarat>
+        <szin>piros</szin>
+    </auto>
+
+    <!-- 3. auto -->
+    <auto rendszam="RTX-789" ugyfel="u2">
+        <marka>Skoda</marka>
+        <tipus>Octavia</tipus>
+        <evjarat>2018</evjarat>
+        <szin>fekete</szin>
+    </auto>
+
+    <!-- 4. auto -->
+    <auto rendszam="MNO-321" ugyfel="u3">
+        <marka>Ford</marka>
+        <tipus>Transit</tipus>
+        <evjarat>2016</evjarat>
+        <szin>feher</szin>
+    </auto>
+
+    <!-- forgalmi engedelyek (auto 1:1 forgalmi, FK: auto) -->
+
+    <!-- 1. forgalmi -->
+    <forgalmi id="f1" auto="ABC-123">
+        <kiallitas>2012-05-14</kiallitas>
+        <ervenyes>2026-05-14</ervenyes>
+        <kategoria>B</kategoria>
+    </forgalmi>
+
+    <!-- 2. forgalmi -->
+    <forgalmi id="f2" auto="KLM-456">
+        <kiallitas>2008-09-02</kiallitas>
+        <ervenyes>2027-09-02</ervenyes>
+        <kategoria>B</kategoria>
+    </forgalmi>
+
+    <!-- 3. forgalmi -->
+    <forgalmi id="f3" auto="RTX-789">
+        <kiallitas>2018-03-20</kiallitas>
+        <ervenyes>2028-03-20</ervenyes>
+        <kategoria>B</kategoria>
+    </forgalmi>
+
+    <!-- 4. forgalmi: kisteherauto -->
+    <forgalmi id="f4" auto="MNO-321">
+        <kiallitas>2016-11-08</kiallitas>
+        <ervenyes>2026-11-08</ervenyes>
+        <kategoria>C1</kategoria>
+    </forgalmi>
+
+    <!-- javitasok (auto M:N szerelo kapcsolotabla, FK: auto, szerelo) -->
+
+    <!-- 1. javitas -->
+    <javitas id="j1" auto="ABC-123" szerelo="sz1">
+        <datum>2026-03-10</datum>
+        <leiras>vezermuszij csere</leiras>
+        <munkaora>4</munkaora>
+        <ar>85000</ar>
+    </javitas>
+
+    <!-- 2. javitas: ugyanaz az auto, masik szerelo -->
+    <javitas id="j2" auto="ABC-123" szerelo="sz2">
+        <datum>2026-03-12</datum>
+        <leiras>akkumulator es generator csere</leiras>
+        <munkaora>2</munkaora>
+        <ar>120000</ar>
+    </javitas>
+
+    <!-- 3. javitas -->
+    <javitas id="j3" auto="RTX-789" szerelo="sz3">
+        <datum>2026-06-01</datum>
+        <leiras>sarvedo javitas es fenyezes</leiras>
+        <munkaora>6</munkaora>
+        <ar>150000</ar>
+    </javitas>
+
+    <!-- 4. javitas: ugyanaz a szerelo, masik auto -->
+    <javitas id="j4" auto="MNO-321" szerelo="sz1">
+        <datum>2026-09-22</datum>
+        <leiras>fekbetet csere</leiras>
+        <munkaora>1</munkaora>
+        <ar>30000</ar>
+    </javitas>
+
+</H11SAI_autoszerviz>

@@ -26,7 +26,7 @@ public class H11SAIDOMModify {
         erv.setTextContent("2028-05-14");
         System.out.println(erv.getTextContent());
 
-        // c) uj javitas felvetele (u3 autoja, sz2 szerelo) - a gyoker vegere kerul, a javitasok utan
+        // c) uj javitas felvetele (u3 autoja, sz2 szerelo), a gyoker vegere kerul a javitasok utan
         Element j = doc.createElement("javitas");
         j.setAttribute("id", "j5");
         j.setAttribute("auto", "MNO-321");
